@@ -52,7 +52,7 @@ He keeps only a few numbers for each kind of bump. Nothing leaves the board, and
 
 Use 0.2 mm layers and no supports. The files already lie the right way up. The 3MF carries the wall and infill settings. For the STL files, use 3 walls and 15% infill for the feet, 3 walls and 30% for the frame, and 2 walls and 12% for the body.
 
-The servo horn should press into the slot on top of the feet with almost no play. The servo should slide into the frame, and the board should stand on its top edge, both without force. Leave the belly unpainted, because the light shines through it.
+The servo horn should press into the slot on top of the feet with almost no play. The servo should tilt into the frame past its own cable, and the board should stand on its top edge, both without force. Leave the belly unpainted, because the light shines through it.
 
 ![The feet from above and below, with the horn slot and two coin pockets, and the inner frame](images/feet-and-frame.webp)
 
@@ -84,9 +84,9 @@ If the board isn't in the list, try another cable. Then unplug it, hold the butt
 
 ![The board standing on the frame with the servo behind it, the same from the back, and the finished yeti cut in half](images/inside.webp)
 
-1. **Solder the servo to the board.** Unplug the USB cable. Cut the plug off the servo's lead, leaving about 100 mm. Solder the three wires from the back and trim the ends short on the screen side.
+1. **Solder the servo to the board.** Unplug the USB cable. Cut the plug off the servo's lead, leaving about 100 mm. Push the wires up through the frame's opening from below before you solder, because the board won't fit through it later. Solder the three wires from the back and trim the ends short on the screen side.
 2. **Test it.** Look for stray solder between the pins, then plug in the USB cable. The face should light up and the servo should move. Unplug it again.
-3. **Screw the servo to the frame.** Slide it up from below, shaft pointing down and nearest the flat front. Drive two screws up through its ears until they're snug.
+3. **Screw the servo to the frame.** Tilt it and feed it up from below, cable end first, then level it. The shaft points down and sits nearest the flat front. Drive two screws up through its ears until they're snug.
 4. **Stand the board on the frame.** Screen to the front, USB socket at the top, with the two tongues behind it. Fold the wires flat behind the board.
 5. **Click the frame into the body.** Slide it up from below, holding the board against the frame, until both clips snap. To take him apart, press the clips in through the small round holes just above his arms.
 6. **Center the servo.** Support the frame from below with your thumb. Hold the middle button through its hole while you plug the USB cable into his head, then let go. The servo stays in the middle. From now on, don't turn it by hand.

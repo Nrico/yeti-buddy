@@ -9,9 +9,11 @@ part "Inner frame" {
   use servo = part("servo.part")
   param case_z = 41.2 mm in 40..43 mm "Servo's bottom, above the desk"
   param shelf_t = 3 mm in 2.4..4 mm "Shelf thickness"
-  param room = 0.2 mm in 0.1..0.5 mm "Room around the servo, each side"
-  param clip_t = 1.5 mm in 1.2..1.8 mm "Clip thickness"
+  param room_side = 0.5 mm in 0.2..0.8 mm "Room beside the servo, each side"
+  param room_end = 1.2 mm in 0.8..1.3 mm "Room at each end of the servo, to tilt it in past its cable"
+  param clip_t = 1.3 mm in 1.2..1.8 mm "Clip thickness"
   param clip_reach = 1.4 mm in 1..1.7 mm "How far each clip reaches out"
+  param clip_gap = 1.8 mm in 1.5..2.2 mm "Space beside each clip, so it can bend"
   let front = board.front_y
   let shelf_z = case_z - servo.ear_z
   let shelf_top = shelf_z + shelf_t
@@ -22,13 +24,20 @@ part "Inner frame" {
   // The upright panel. The board stands on its top edge.
   sketch panel_plan on xz(-front) { outline = rect(25.6 mm, board.low - 0.1 mm - 20.5 mm, center: [0, (board.low - 0.1 mm + 20.5 mm) / 2], corner: 0.6 mm) }
   panel = extrude(panel_plan, 1.6 mm, down: true)
+  // A gap beside each clip. The clips stand free from the shelf up, so they can bend inward.
+  sketch gap_plan on xz(-front) {
+    one = rect(3 mm + clip_t + clip_gap, clip_z + 4.1 mm - shelf_top, center: [clip_x + 3 mm - (3 mm + clip_t + clip_gap) / 2, (clip_z + 4.1 mm + shelf_top) / 2])
+    outline = one + mirror(one, across: y)
+  }
+  clip_gaps = cut(gap_plan, depth: 1.6 mm)
   // Two tongues behind the board's lower corners, so it can't fall backward.
   sketch tongue_plan on xz(-board.back_y - 0.15 mm) { outline = repeat(rect(3.4 mm, 8 mm, corner: 0.4 mm), at: [[-10.6 mm, board.low - 1 mm], [10.6 mm, board.low - 1 mm]]) }
   tongues = extrude(tongue_plan, 1.8 mm, down: true)
   // The shelf that the servo's ears screw up against. The yeti's weight rests on it.
   sketch shelf_plan on xy(shelf_z) {
     all = polygon([[-side, front], [side, front], [side, 10 mm], [8.2 mm, rear], [-8.2 mm, rear], [-side, 10 mm]])
-    case = rect(servo.case_w + 2 * room, servo.case_l + 2 * room, center: [0, servo.mid])
+    // Longer than the servo, because its cable sticks out of one end and it has to go in at an angle. The two screws hold it in place.
+    case = rect(servo.case_w + 2 * room_side, servo.case_l + 2 * room_end, center: [0, servo.mid])
     screws = repeat(circle(d: 1.6 mm), at: [[0, servo.mid - servo.screw_gap / 2], [0, servo.mid + servo.screw_gap / 2]])
     outline = all - case - screws
   }
@@ -37,9 +46,9 @@ part "Inner frame" {
   sketch rib_plan on yz(7.6 mm) { rib = polygon([[front + 1 mm, shelf_top - 0.5 mm], [6 mm, shelf_top - 0.5 mm], [6 mm, shelf_top + 1 mm], [front + 1.5 mm, shelf_top + 14 mm], [front + 1 mm, shelf_top + 14 mm]]) }
   rib = extrude(rib_plan, 1.6 mm)
   other_rib = mirror(rib, across: yz)
-  // The two clips. Push them inward through the holes under the yeti's arms to let go.
+  // The two clips, thicker at the root where they bend most. Push them inward through the holes under the yeti's arms to let go.
   sketch clip_plan on xz(-front) {
-    one = polygon([[clip_x - clip_t, shelf_z], [clip_x, shelf_z], [clip_x, clip_z], [clip_x + clip_reach, clip_z], [clip_x + clip_reach, clip_z + 0.6 mm], [clip_x - 0.4 mm, clip_z + 3.4 mm], [clip_x - clip_t, clip_z + 3.4 mm]])
+    one = polygon([[clip_x - clip_t - 1 mm, shelf_z], [clip_x + 0.8 mm, shelf_z], [clip_x + 0.8 mm, shelf_top], [clip_x, shelf_top + 1.2 mm], [clip_x, clip_z], [clip_x + clip_reach, clip_z], [clip_x + clip_reach, clip_z + 0.6 mm], [clip_x - 0.4 mm, clip_z + 3.4 mm], [clip_x - clip_t, clip_z + 3.4 mm], [clip_x - clip_t, shelf_top + 1.5 mm], [clip_x - clip_t - 1 mm, shelf_top]])
     outline = one + mirror(one, across: y)
   }
   clips = extrude(clip_plan, 7.5 mm, down: true)
