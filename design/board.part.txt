@@ -1,0 +1,63 @@
+partdown 3
+part "LOLIN S3 Mini Pro" {
+  // Worn upside down: the USB socket is at the top. Drawn where it sits in the yeti. The front is -Y.
+  // Outline, holes and pins are from the maker's drawing, the LED from its photo. rough: heights of the screen, switches and sockets.
+  material "FR4" (density: 1.9 g/cm3)
+  mass 5 g
+  color "#eef0f4"
+  bought
+  designation "LOLIN S3 Mini Pro V1.0.0"
+  param usb_z = 87 mm in 80..95 mm "Board's USB edge above the desk"
+  param back_y = -12.6 mm in -16..-10 mm "Board's back face"
+  param thick = 1.2 mm in 0.8..1.8 mm "Board thickness"
+  param lcd_h = 1.7 mm in 1.2..2.5 mm "Screen height off the board"
+  param switch_h = 2 mm in 1.4..3.2 mm "Button height off the board"
+  let front_y = back_y - thick
+  let low = usb_z - 34.3 mm
+  let screen_z = usb_z - 16.8 mm
+  let button_z = usb_z - 3.6 mm
+  let led_x = -6.6 mm
+  let led_z = usb_z - 32.7 mm
+  // The board itself, with its step beside the reset button.
+  sketch pcb_plan on xz(-back_y) {
+    all = rect(25.4 mm, 34.3 mm, center: [0, usb_z - 17.15 mm], corner: [4 mm, 4 mm, 0.8 mm, 0.8 mm])
+    step = polygon([[14 mm, usb_z + 1 mm], [10.8 mm, usb_z + 1 mm], [10.8 mm, usb_z - 6.8 mm], [12.7 mm, usb_z - 7.7 mm], [14 mm, usb_z - 7.7 mm]])
+    pins = repeat(circle(d: 1 mm), at: grid(center: [0, usb_z - 17.69 mm], count: [2, 8], step: [22.9 mm, 2.54 mm]))
+    holes = repeat(circle(d: 2 mm), at: [[-10.2 mm, usb_z - 31 mm], [10.2 mm, usb_z - 31 mm]])
+    outline = all - step - pins - holes
+  }
+  pcb = extrude(pcb_plan, thick)
+  // The screen, and the square that lights up.
+  sketch lcd_plan on xz(-front_y) { outline = rect(17.8 mm, 20.6 mm, center: [0, usb_z - 18.5 mm], corner: 0.3 mm) }
+  lcd = extrude(lcd_plan, lcd_h)
+  sketch lit_plan on xz(lcd_h - front_y) { outline = rect(15.3 mm, 15.3 mm, center: [0, screen_z]) }
+  lit = extrude(lit_plan, 0.05 mm)
+  // Three push buttons, now above the screen.
+  sketch switch_plan on xz(-front_y) { outline = repeat(rect(3.4 mm, 4.4 mm, corner: 0.3 mm), at: [[-7.6 mm, button_z], [0, button_z], [7.6 mm, button_z]]) }
+  switches = extrude(switch_plan, switch_h - 0.6 mm)
+  sketch nub_plan on xz(-front_y) { outline = repeat(circle(d: 1.8 mm), at: [[-7.6 mm, button_z], [0, button_z], [7.6 mm, button_z]]) }
+  nubs = extrude(nub_plan, switch_h)
+  // The color LED, on the front, just under the screen.
+  sketch led_plan on xz(-front_y) { outline = rect(1.8 mm, 2 mm, center: [led_x, led_z]) }
+  led = extrude(led_plan, 0.8 mm)
+  // USB-C, the small I2C socket, the reset switch and the main chip are on the back.
+  sketch usb_plan on xz(-back_y) { outline = rect(9 mm, 7.4 mm, center: [0, usb_z - 3.7 mm]) }
+  usb = extrude(usb_plan, 3.2 mm, down: true)
+  sketch usb_mouth on xy(usb_z) { outline = slot(from: [-3 mm, back_y + 1.6 mm], to: [3 mm, back_y + 1.6 mm], width: 2.4 mm) }
+  mouth = cut(usb_mouth, depth: 6 mm)
+  sketch i2c_plan on xz(-back_y) { outline = rect(4.6 mm, 6 mm, center: [-10.6 mm, usb_z - 3.1 mm]) }
+  i2c = extrude(i2c_plan, 2.9 mm, down: true)
+  sketch reset_plan on xz(-back_y) { outline = rect(2.4 mm, 4.8 mm, center: [9.6 mm, usb_z - 3.8 mm]) }
+  reset = extrude(reset_plan, 1.7 mm, down: true)
+  sketch chip_plan on xz(-back_y) { outline = rect(7 mm, 7 mm, center: [0, usb_z - 21 mm]) }
+  chip = extrude(chip_plan, 0.9 mm, down: true)
+  color lcd "#2b2f38"
+  color lit "#cfeeff"
+  color switches "#b9bcc2"
+  color nubs "#4a4a4e"
+  color led "#62d2ff"
+  color usb "#b9bcc2"
+  color chip "#4a4a4e"
+  color i2c "#d8cfb4"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

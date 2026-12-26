@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Yeti Buddy: a 3D-printed yeti whose face is a tiny screen. He turns, his belly glows and he has six moods. Print files, wiring and a browser installer for the LOLIN S3 Mini Pro.">
+<title>Yeti Buddy: a desk yeti you print yourself</title>
+<!-- Flashing code: Espressif esptool-js and esp-flasher-stub (Apache-2.0), pako (MIT and Zlib), atob-lite (MIT). See licenses.txt. -->
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+  <div id="words">
+    <h1>Yeti Buddy</h1>
+    <p id="lead">A white desk yeti you print yourself. His face is a tiny screen, one small servo turns him, and his belly glows with his mood.</p>
+    <p id="untested"><b>Not printed yet.</b> The face runs on a real board. The body has only been checked on a computer, so print the feet first and try the fit.</p>
+    <div id="moods" role="group" aria-label="His mood"></div>
+    <button id="lights" type="button" aria-pressed="false">Lights out</button>
+  </div>
+  <div id="yeti"><img id="body" src="pics/yeti.webp" width="627" height="899" alt="The white printed yeti with small horns, shaggy fur and big toes. A USB cable comes out between his horns."><div id="belly"></div><img id="face" alt="His face on the screen"></div>
+</header>
+<svg class="fur" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path id="furpath"/></svg>
+<main>
+  <section id="install">
+    <div><h2>Give your board his face</h2>
+      <p>Do this before you solder. The board is a LOLIN S3 Mini Pro. Installing replaces whatever is on it now.</p>
+      <p>If the first start shows test cards, press any button on the board while the card has <b>no red edge</b>. The cards are upside down unless the USB socket is at the top. To choose again, hold the button marked 48 while you plug the board in.</p></div>
+    <div id="panel"><div aria-live="polite"><h3 id="head"></h3><p id="text"></p></div><div id="act"></div></div>
+  </section>
+  <section id="wire">
+    <h2>Wire the servo</h2>
+    <p>Solder it after the face is on the board and before the board goes into the body.</p>
+    <img src="pics/servo-wiring.svg" width="1280" height="800" alt="Back of the board with the USB-C socket at the top. On the right edge, counting down from the socket: the servo's red wire goes to 5V, brown goes to G, 14 stays empty, and orange goes to 13.">
+  </section>
+  <section id="print">
+    <div><h2>Print him</h2>
+      <p>Three parts, about 73 g of white PLA, no supports.</p>
+      <ul><li><a href="print/yeti-buddy.3mf" download>All three parts (3MF)</a></li><li><a href="print/feet.stl" download>Feet: print these first</a></li><li><a href="print/chassis.stl" download>Inner frame</a></li><li><a href="print/yeti.stl" download>Body</a></li></ul></div>
+    <div><h2>Put him together</h2>
+      <p>You also need an SG90 servo, three M2 × 8 mm screws, ten nickels, a small tie and a thin, flexible USB-C cable.</p>
+      <p><a href="https://github.com/Nrico/yeti-buddy#put-him-together">Follow the ten steps</a></p></div>
+    <div><h2>If the board isn’t found</h2>
+      <p>Try another USB cable, since some only carry power, and close any other program that is talking to the board.</p>
+      <p>Still nothing? Unplug it, hold the button marked 0 while you plug it back in, then let go and press Install. Afterwards, unplug it and plug it in again.</p></div>
+  </section>
+  <footer><a href="https://github.com/Nrico/yeti-buddy">Instructions, parts and source code on GitHub</a></footer>
+</main>
+<script>/*ESPTOOL*/</script>
+<script>/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

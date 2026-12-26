@@ -1,0 +1,40 @@
+partdown 3
+part "Micro servo (SG90 size)" {
+  // Origin is on the output shaft's axis, at the bottom of the case. Z runs up the shaft, and the case runs along X.
+  // rough: a typical 9 g servo. Copies differ by a few tenths, so measure yours and change these.
+  material "ABS"
+  mass 9 g
+  com [5 mm, 0, 11 mm]
+  color "#3f7fc4"
+  bought
+  designation "SG90-size 9 g micro servo, 180 degree, with horns and screws"
+  param case_l = 22.8 mm in 21..25 mm "Case length"
+  param case_w = 12.2 mm in 11..13.5 mm "Case width"
+  param case_h = 22.7 mm in 20..26 mm "Case height"
+  param shaft_in = 5.9 mm in 5..7 mm "Shaft to nearest end"
+  param ear_l = 32.2 mm in 30..34 mm "Length over the ears"
+  param ear_z = 15.9 mm in 14..19 mm "Bottom of the ears"
+  param ear_t = 2.5 mm in 1.5..3 mm "Ear thickness"
+  param screw_gap = 27.8 mm in 26..29 mm "Ear screw spacing"
+  param horn_z = 27 mm in 25..30 mm "Bottom of the horn's hub"
+  let mid = case_l / 2 - shaft_in
+  // The motor and gear case.
+  sketch case_plan on xy { outline = rect(case_l, case_w, center: [mid, 0], corner: 0.6 mm) }
+  case = extrude(case_plan, case_h)
+  // The ears that the mounting screws go through.
+  sketch ear_plan on xy(ear_z) { outline = rect(ear_l, case_w, center: [mid, 0], corner: 0.8 mm) - repeat(circle(d: 2.2 mm), at: [[mid - screw_gap / 2, 0], [mid + screw_gap / 2, 0]]) }
+  ears = extrude(ear_plan, ear_t)
+  // The round housing over the last gear.
+  sketch dome_plan on xy(case_h) { outline = circle(d: 11.6 mm) + circle(d: 5.4 mm, center: [6.6 mm, 0]) }
+  dome = extrude(dome_plan, 4 mm)
+  // The splined shaft, drawn plain, with the hole for the horn's screw.
+  sketch shaft_plan on xy(case_h + 4 mm) { outline = circle(d: 4.6 mm) }
+  shaft = extrude(shaft_plan, 2.4 mm)
+  shaft_hole = hole(shaft.end, at: [0, 0], d: 1.7 mm, depth: 6 mm)
+  color shaft "#f2efe6"
+  color dome "#3772b4"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shaft_top = place(origin: [0, 0, horn_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame ear_screw = place(origin: [mid - screw_gap / 2, 0, ear_z + ear_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame ear_screw_2 = place(origin: [mid + screw_gap / 2, 0, ear_z + ear_t], z: [0, 0, 1], x: [1, 0, 0])
+}

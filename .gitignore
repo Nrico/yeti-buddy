@@ -1,0 +1,5 @@
+.pio/
+.DS_Store
+__pycache__/
+*.ppm
+print/yeti-all-parts.3mf

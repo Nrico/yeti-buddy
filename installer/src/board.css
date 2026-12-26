@@ -1,0 +1,11 @@
+.board{position:relative;aspect-ratio:258/358;transition:transform .12s linear;touch-action:pan-y}
+.board svg{display:block;width:100%}
+.board .screen{position:absolute;left:20.54%;top:26.26%;width:58.91%;aspect-ratio:1;overflow:hidden;background:#000}
+.board .screen>*{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
+.board .screen.pixels>*{image-rendering:pixelated}
+.board .key{position:absolute;top:78.2%;width:14.7%;aspect-ratio:38/44;border-radius:18%;border:2px solid #1b1b1f;background:radial-gradient(circle at 50% 50%,#3b3b42 0 26%,#dfe0e5 28%);padding:0;transform:translateX(-50%);cursor:pointer}
+.board .key:disabled{cursor:default}
+.board .k0{left:22.87%}.board .k1{left:50%}.board .k2{left:77.13%}
+.board .key.down{background:radial-gradient(circle at 50% 50%,#111 0 24%,#b6b8c0 26%)}
+.phone{position:relative;width:calc(390px*var(--k,.72) + 20px);height:calc(800px*var(--k,.72) + 20px);border:10px solid #17171b;border-radius:44px;overflow:hidden;background:#17171b;flex:none}
+.phone iframe{display:block;width:390px;height:800px;border:0;transform:scale(var(--k,.72));transform-origin:0 0;border-radius:34px;background:#111}

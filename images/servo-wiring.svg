@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" font-family="Helvetica,Arial,sans-serif"><title>Servo wiring for the yeti</title><desc>Back of the S3 Mini Pro with the USB-C socket at the top. On the right edge, counting down from the socket: 5V goes to the servo's red wire, G to brown, 14 is left empty, and 13 goes to orange.</desc><rect width="1280" height="800" fill="#eef6fb"/>
+<text x="40" y="54" font-size="32" font-weight="700" fill="#162642">Three wires from the servo</text><text x="40" y="84" font-size="19" fill="#3d5572">Back of the board, USB-C socket at the top. You solder on this side.</text>
+<rect x="413.5" y="100.75" width="157.5" height="129.5" rx="10" fill="#b9bcc4" stroke="#162642" stroke-width="2.5"/>
+<path d="M320.75 120.0H697.0A17.5 17.5 0 0 1 714.5 137.5V650.25A70.0 70.0 0 0 1 644.5 720.25H340.0A70.0 70.0 0 0 1 270.0 650.25V254.75L303.25 237.25V137.5A17.5 17.5 0 0 1 320.75 120.0Z" fill="#fff" stroke="#162642" stroke-width="2.5"/>
+<rect x="413.5" y="100.75" width="157.5" height="129.5" rx="10" fill="#c9ccd3" stroke="#162642" stroke-width="2.5"/><text x="492.25" y="172.5" font-size="20" font-weight="700" text-anchor="middle" fill="#162642">USB-C</text>
+<rect x="627.0" y="128.75" width="80.5" height="101.5" rx="4" fill="#d8cfb4" stroke="#162642" stroke-width="2"/><text x="667.25" y="184.75" font-size="16" text-anchor="middle" fill="#162642">I2C</text>
+<rect x="291.0" y="162.0" width="24.5" height="52.5" rx="3" fill="#6a6d76" stroke="#162642" stroke-width="2"/><text x="280.5" y="193.5" font-size="16" text-anchor="end" fill="#3d5572">reset</text>
+<rect x="431.0" y="426.25" width="122.5" height="122.5" rx="4" fill="#4b4e57"/><text x="492.25" y="494.5" font-size="16" text-anchor="middle" fill="#fff">ESP32-S3</text>
+<circle cx="317.25" cy="659.0" r="15.75" fill="#eef6fb" stroke="#162642" stroke-width="2"/>
+<circle cx="667.25" cy="659.0" r="15.75" fill="#eef6fb" stroke="#162642" stroke-width="2"/>
+<circle cx="292.75" cy="274.35" r="9" fill="#e7bd62" stroke="#162642" stroke-width="1.5"/><circle cx="292.75" cy="274.35" r="4" fill="#fff"/><text x="312.0" y="280.35" font-size="17" fill="#7a879a">3V</text>
+<circle cx="292.75" cy="318.79999999999995" r="9" fill="#e7bd62" stroke="#162642" stroke-width="1.5"/><circle cx="292.75" cy="318.79999999999995" r="4" fill="#fff"/><text x="312.0" y="324.79999999999995" font-size="17" fill="#7a879a">37</text>
+<circle cx="292.75" cy="363.25" r="9" fill="#e7bd62" stroke="#162642" stroke-width="1.5"/><circle cx="292.75" cy="363.25" r="4" fill="#fff"/><text x="312.0" y="369.25" font-size="17" fill="#7a879a">38</text>
+<circle cx="292.75" cy="407.69999999999993" r="9" fill="#e7bd62" stroke="#162642" stroke-width="1.5"/><circle cx="292.75" cy="407.69999999999993" r="4" fill="#fff"/><text x="312.0" y="413.69999999999993" font-size="17" fill="#7a879a">39</text>
+<circle cx="292.75" cy="452.15000000000003" r="9" fill="#e7bd62" stroke="#162642" stroke-width="1.5"/><circle cx="292.75" cy="452.15000000000003" r="4" fill="#fff"/><text x="312.0" y="458.15000000000003" font-size="17" fill="#7a879a">40</text>
+<circle cx="292.75" cy="496.59999999999997" r="9" fill="#e7bd62" stroke="#162642" stroke-width="1.5"/><circle cx="292.75" cy="496.59999999999997" r="4" fill="#fff"/><text x="312.0" y="502.59999999999997" font-size="17" fill="#7a879a">41</text>
+<circle cx="292.75" cy="541.05" r="9" fill="#e7bd62" stroke="#162642" stroke-width="1.5"/><circle cx="292.75" cy="541.05" r="4" fill="#fff"/><text x="312.0" y="547.05" font-size="17" fill="#7a879a">42</text>
+<circle cx="292.75" cy="585.5" r="9" fill="#e7bd62" stroke="#162642" stroke-width="1.5"/><circle cx="292.75" cy="585.5" r="4" fill="#fff"/><text x="312.0" y="591.5" font-size="17" fill="#7a879a">EN</text>
+<rect x="976" y="282" width="268" height="24" rx="5" fill="#2f6fb5" stroke="#162642" stroke-width="2.5"/><rect x="1010" y="240" width="200" height="190" rx="8" fill="#3b82cf" stroke="#162642" stroke-width="2.5"/><rect x="1032" y="206" width="96" height="34" rx="8" fill="#3b82cf" stroke="#162642" stroke-width="2.5"/><rect x="1068" y="182" width="24" height="24" rx="3" fill="#fff" stroke="#162642" stroke-width="2.5"/><text x="1110" y="358" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">SG90 servo</text>
+<path d="M691.75 407.69999999999993H872.5C929.5 407.69999999999993 935 399 1010 399" fill="none" stroke="#eef6fb" stroke-width="13"/><path d="M691.75 407.69999999999993H872.5C929.5 407.69999999999993 935 399 1010 399" fill="none" stroke="#f07f13" stroke-width="7"/>
+<path d="M691.75 318.79999999999995H872.5C929.5 318.79999999999995 935 351 1010 351" fill="none" stroke="#eef6fb" stroke-width="13"/><path d="M691.75 318.79999999999995H872.5C929.5 318.79999999999995 935 351 1010 351" fill="none" stroke="#7a4a2a" stroke-width="7"/>
+<path d="M691.75 274.35H872.5C929.5 274.35 935 375 1010 375" fill="none" stroke="#eef6fb" stroke-width="13"/><path d="M691.75 274.35H872.5C929.5 274.35 935 375 1010 375" fill="none" stroke="#d1202b" stroke-width="7"/>
+<circle cx="691.75" cy="274.35" r="11" fill="#d1202b" stroke="#162642" stroke-width="2.5"/><circle cx="691.75" cy="274.35" r="4" fill="#fff"/><text x="669.0" y="282.35" font-size="24" font-weight="700" text-anchor="end" fill="#162642">5V</text>
+<text x="730.5" y="265.35" font-size="19" font-weight="700" fill="#162642">Red to 5V</text>
+<circle cx="691.75" cy="318.79999999999995" r="11" fill="#7a4a2a" stroke="#162642" stroke-width="2.5"/><circle cx="691.75" cy="318.79999999999995" r="4" fill="#fff"/><text x="669.0" y="326.79999999999995" font-size="24" font-weight="700" text-anchor="end" fill="#162642">G</text>
+<text x="730.5" y="309.79999999999995" font-size="19" font-weight="700" fill="#162642">Brown to G</text>
+<circle cx="691.75" cy="363.25" r="9" fill="#e7bd62" stroke="#162642" stroke-width="1.5"/><circle cx="691.75" cy="363.25" r="4" fill="#fff"/><text x="669.0" y="369.25" font-size="17" font-weight="400" text-anchor="end" fill="#7a879a">14</text>
+<circle cx="691.75" cy="407.69999999999993" r="11" fill="#f07f13" stroke="#162642" stroke-width="2.5"/><circle cx="691.75" cy="407.69999999999993" r="4" fill="#fff"/><text x="669.0" y="415.69999999999993" font-size="24" font-weight="700" text-anchor="end" fill="#162642">13</text>
+<text x="730.5" y="398.69999999999993" font-size="19" font-weight="700" fill="#162642">Orange to 13</text>
+<circle cx="691.75" cy="452.15000000000003" r="9" fill="#e7bd62" stroke="#162642" stroke-width="1.5"/><circle cx="691.75" cy="452.15000000000003" r="4" fill="#fff"/><text x="669.0" y="458.15000000000003" font-size="17" font-weight="400" text-anchor="end" fill="#7a879a">12</text>
+<circle cx="691.75" cy="496.59999999999997" r="9" fill="#e7bd62" stroke="#162642" stroke-width="1.5"/><circle cx="691.75" cy="496.59999999999997" r="4" fill="#fff"/><text x="669.0" y="502.59999999999997" font-size="17" font-weight="400" text-anchor="end" fill="#7a879a">11</text>
+<circle cx="691.75" cy="541.05" r="9" fill="#e7bd62" stroke="#162642" stroke-width="1.5"/><circle cx="691.75" cy="541.05" r="4" fill="#fff"/><text x="669.0" y="547.05" font-size="17" font-weight="400" text-anchor="end" fill="#7a879a">44</text>
+<circle cx="691.75" cy="585.5" r="9" fill="#e7bd62" stroke="#162642" stroke-width="1.5"/><circle cx="691.75" cy="585.5" r="4" fill="#fff"/><text x="669.0" y="591.5" font-size="17" font-weight="400" text-anchor="end" fill="#7a879a">43</text>
+<text x="730.5" y="370.25" font-size="17" fill="#3d5572">14 stays empty</text>
+<g font-size="19" fill="#162642">
+<text x="770" y="560">Other servo colors: ground may be black,</text>
+<text x="770" y="588">signal may be yellow or white.</text>
+<text x="770" y="616" font-weight='700'>Go by the names printed on the board.</text>
+<text x="770" y="670">Unplug the USB cable before you solder.</text></g></svg>

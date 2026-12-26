@@ -1,0 +1,25 @@
+partdown 3
+part "USB-C plug and cable" {
+  // Drawn where it sits. rough: only the start of the cable is drawn, since a real one flexes.
+  material "TPU"
+  mass 5 g
+  color "#6b7078"
+  bought
+  designation "USB-C cable, thin and flexible, 1 m, straight plug no thicker than 12.4 x 7 mm"
+  use board = part("board.part")
+  param body_l = 20 mm in 15..32 mm "Plug body length"
+  param body_w = 12.4 mm in 9..12.6 mm "Plug body width"
+  param body_t = 7 mm in 5..7.6 mm "Plug body thickness"
+  let plug_y = board.back_y + 1.6 mm
+  let low = board.usb_z + 0.3 mm
+  sketch body_plan on xy(low) { outline = rect(body_w, body_t, center: [0, plug_y], corner: 2.4 mm) }
+  body = extrude(body_plan, body_l)
+  // The metal tip inside the board's socket.
+  sketch tip_plan on xy(low + 0.2 mm) { outline = slot(from: [-2.9 mm, plug_y], to: [2.9 mm, plug_y], width: 2.3 mm) }
+  tip = extrude(tip_plan, 5.6 mm, down: true)
+  // The cable's first bend. From here it drops behind him to the groove in the tail, with about 23 cm between plug and tail.
+  cable = tube(along: [[0, plug_y, low + body_l - 1 mm], [0, plug_y, low + body_l + 18 mm], [0, plug_y + 24 mm, low + body_l + 18 mm]], d: 3.6 mm, bend: 16 mm)
+  color tip "#c9ccd2"
+  color cable "#4f545c"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

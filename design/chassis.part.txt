@@ -1,0 +1,50 @@
+partdown 3
+part "Inner frame" {
+  // Holds the servo and the board, and clicks up into the yeti from below. Its white front also bounces the light forward. Prints lying on that front, so the clips bend along their layers.
+  material "PLA"
+  color "#f4f6f8"
+  made by print(walls: 3, infill: 30)
+  or made by print(walls: 3, infill: 30), material "PETG"
+  use board = part("board.part")
+  use servo = part("servo.part")
+  param case_z = 41.2 mm in 40..43 mm "Servo's bottom, above the desk"
+  param shelf_t = 3 mm in 2.4..4 mm "Shelf thickness"
+  param room = 0.2 mm in 0.1..0.5 mm "Room around the servo, each side"
+  param clip_t = 1.5 mm in 1.2..1.8 mm "Clip thickness"
+  param clip_reach = 1.4 mm in 1..1.7 mm "How far each clip reaches out"
+  let front = board.front_y
+  let shelf_z = case_z - servo.ear_z
+  let shelf_top = shelf_z + shelf_t
+  let side = 16 mm
+  let rear = 23 mm
+  let clip_x = 14 mm
+  let clip_z = 43.5 mm
+  // The upright panel. The board stands on its top edge.
+  sketch panel_plan on xz(-front) { outline = rect(25.6 mm, board.low - 0.1 mm - 20.5 mm, center: [0, (board.low - 0.1 mm + 20.5 mm) / 2], corner: 0.6 mm) }
+  panel = extrude(panel_plan, 1.6 mm, down: true)
+  // Two tongues behind the board's lower corners, so it can't fall backward.
+  sketch tongue_plan on xz(-board.back_y - 0.15 mm) { outline = repeat(rect(3.4 mm, 8 mm, corner: 0.4 mm), at: [[-10.6 mm, board.low - 1 mm], [10.6 mm, board.low - 1 mm]]) }
+  tongues = extrude(tongue_plan, 1.8 mm, down: true)
+  // The shelf that the servo's ears screw up against. The yeti's weight rests on it.
+  sketch shelf_plan on xy(shelf_z) {
+    all = polygon([[-side, front], [side, front], [side, 10 mm], [8.2 mm, rear], [-8.2 mm, rear], [-side, 10 mm]])
+    case = rect(servo.case_w + 2 * room, servo.case_l + 2 * room, center: [0, servo.mid])
+    screws = repeat(circle(d: 1.6 mm), at: [[0, servo.mid - servo.screw_gap / 2], [0, servo.mid + servo.screw_gap / 2]])
+    outline = all - case - screws
+  }
+  shelf = extrude(shelf_plan, shelf_t)
+  // Two ribs stiffen the corner between panel and shelf.
+  sketch rib_plan on yz(7.6 mm) { rib = polygon([[front + 1 mm, shelf_top - 0.5 mm], [6 mm, shelf_top - 0.5 mm], [6 mm, shelf_top + 1 mm], [front + 1.5 mm, shelf_top + 14 mm], [front + 1 mm, shelf_top + 14 mm]]) }
+  rib = extrude(rib_plan, 1.6 mm)
+  other_rib = mirror(rib, across: yz)
+  // The two clips. Push them inward through the holes under the yeti's arms to let go.
+  sketch clip_plan on xz(-front) {
+    one = polygon([[clip_x - clip_t, shelf_z], [clip_x, shelf_z], [clip_x, clip_z], [clip_x + clip_reach, clip_z], [clip_x + clip_reach, clip_z + 0.6 mm], [clip_x - 0.4 mm, clip_z + 3.4 mm], [clip_x - clip_t, clip_z + 3.4 mm]])
+    outline = one + mirror(one, across: y)
+  }
+  clips = extrude(clip_plan, 7.5 mm, down: true)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame turn = place(origin: [0, 0, 14.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo_seat = place(origin: [0, 0, case_z], z: [0, 0, -1], x: [0, 1, 0])
+  frame print_bed = place(panel.front, at: [0, 40 mm])
+}

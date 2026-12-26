@@ -1,0 +1,75 @@
+partdown 3
+part "Feet" {
+  // Stay still on the desk. The servo's horn drops into the slot on top, and one screw from below holds the yeti on. Five nickels fit under each foot.
+  material "PLA"
+  color "#ffffff"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+  use horn = part("horn.part")
+  param top_z = 14.2 mm in 13.5..16 mm "Height"
+  param play = 0.12 mm in 0.05..0.4 mm "Room around the horn, each side"
+  param web = 1.65 mm in 1.2..2.5 mm "Plastic under the horn"
+  param coin_d = 21.8 mm in 21.4..26 mm "Coin pockets"
+  param coin_deep = 10 mm in 4..10.5 mm "Depth of the coin pockets"
+  param cable_y = 42 mm in 41..46 mm "Cable groove, behind the turning axis"
+  param cable_d = 5.4 mm in 3.5..6 mm "Cable groove width"
+  let slot_z = top_z - horn.tall
+  let toe = formula(x, y, is: ball([x, y, 4 mm], d: [10 mm, 13 mm, 12.5 mm]))
+  let lick = formula(x, y, u, v, is: limb([[x, y, 13 mm], [x + u / 2, y + v / 2, 13 mm], [x + u, y + v, 10 mm]], d: [2 mm, 4.4 mm, 2 mm]))
+  // A round stump and two big furry feet.
+  feet = sculpt([
+    slab(circle(d: 53 mm), 20 mm, on: xy, round: 3 mm, at: [0, 0, 8 mm]),
+    limb([[13 mm, -6 mm, 3 mm], [16.5 mm, -23 mm, 2.5 mm]], d: [[28 mm, 28 mm, 21 mm], [32 mm, 31 mm, 22 mm]], pair: true, blend: 6 mm),
+    group([toe(6.8 mm, -36.5 mm), toe(16.8 mm, -39.5 mm), toe(26.4 mm, -35.5 mm)], pair: true, blend: 1.2 mm),
+    group([lick(9 mm, -28 mm, -1.5 mm, -6 mm), lick(14 mm, -29 mm, 0, -6.5 mm), lick(19.5 mm, -29 mm, 1 mm, -6 mm), lick(24.5 mm, -26 mm, 3 mm, -5.5 mm), lick(27 mm, -20 mm, 5 mm, -3 mm)], pair: true, on_surface: -0.7 mm, blend: 0.8 mm),
+    // A broad tail props him up behind, and holds the cable.
+    limb([[0, 22 mm, 4 mm], [0, 40 mm, 3 mm]], d: [[26 mm, 20 mm, 22 mm], [22 mm, 14 mm, 21 mm]], blend: 5 mm),
+    // Fur around the back of the stump.
+    group([
+      limb([[23.8 mm, -11.1 mm, 12.5 mm], [24.1 mm, -10.6 mm, 8.5 mm], [24.4 mm, -9.9 mm, 1.5 mm]], d: [2.6 mm, 5.4 mm, 2 mm]),
+      limb([[26.0 mm, -3.9 mm, 12.5 mm], [26.1 mm, -3.4 mm, 8.5 mm], [26.2 mm, -2.6 mm, 1.5 mm]], d: [2.6 mm, 5.4 mm, 2 mm]),
+      limb([[26.1 mm, 3.6 mm, 12.5 mm], [26.0 mm, 4.1 mm, 8.5 mm], [25.8 mm, 4.9 mm, 1.5 mm]], d: [2.6 mm, 5.4 mm, 2 mm]),
+      limb([[24.0 mm, 10.8 mm, 12.5 mm], [23.8 mm, 11.3 mm, 8.5 mm], [23.4 mm, 12.0 mm, 1.5 mm]], d: [2.6 mm, 5.4 mm, 2 mm]),
+      limb([[19.9 mm, 17.2 mm, 12.5 mm], [19.6 mm, 17.6 mm, 8.5 mm], [19.1 mm, 18.1 mm, 1.5 mm]], d: [2.6 mm, 5.4 mm, 2 mm]),
+      limb([[14.3 mm, 22.1 mm, 12.5 mm], [13.8 mm, 22.4 mm, 8.5 mm], [13.1 mm, 22.8 mm, 1.5 mm]], d: [2.6 mm, 5.4 mm, 2 mm]),
+      limb([[7.4 mm, 25.2 mm, 12.5 mm], [6.9 mm, 25.4 mm, 8.5 mm], [6.2 mm, 25.6 mm, 1.5 mm]], d: [2.6 mm, 5.4 mm, 2 mm]),
+      limb([[0.0 mm, 26.3 mm, 12.5 mm], [-0.5 mm, 26.3 mm, 8.5 mm], [-1.3 mm, 26.3 mm, 1.5 mm]], d: [2.6 mm, 5.4 mm, 2 mm]),
+      limb([[-7.4 mm, 25.2 mm, 12.5 mm], [-7.9 mm, 25.1 mm, 8.5 mm], [-8.7 mm, 24.8 mm, 1.5 mm]], d: [2.6 mm, 5.4 mm, 2 mm]),
+      limb([[-14.3 mm, 22.1 mm, 12.5 mm], [-14.7 mm, 21.8 mm, 8.5 mm], [-15.4 mm, 21.4 mm, 1.5 mm]], d: [2.6 mm, 5.4 mm, 2 mm]),
+      limb([[-19.9 mm, 17.2 mm, 12.5 mm], [-20.3 mm, 16.8 mm, 8.5 mm], [-20.8 mm, 16.1 mm, 1.5 mm]], d: [2.6 mm, 5.4 mm, 2 mm]),
+      limb([[-24.0 mm, 10.8 mm, 12.5 mm], [-24.2 mm, 10.3 mm, 8.5 mm], [-24.5 mm, 9.6 mm, 1.5 mm]], d: [2.6 mm, 5.4 mm, 2 mm]),
+      limb([[-26.1 mm, 3.6 mm, 12.5 mm], [-26.1 mm, 3.1 mm, 8.5 mm], [-26.2 mm, 2.3 mm, 1.5 mm]], d: [2.6 mm, 5.4 mm, 2 mm]),
+      limb([[-26.0 mm, -3.9 mm, 12.5 mm], [-25.9 mm, -4.4 mm, 8.5 mm], [-25.8 mm, -5.2 mm, 1.5 mm]], d: [2.6 mm, 5.4 mm, 2 mm]),
+      limb([[-23.8 mm, -11.1 mm, 12.5 mm], [-23.6 mm, -11.6 mm, 8.5 mm], [-23.3 mm, -12.3 mm, 1.5 mm]], d: [2.6 mm, 5.4 mm, 2 mm])
+    ], on_surface: -0.9 mm, blend: 0.7 mm)
+  ], blend: 4 mm, detail: 0.45 mm)
+  // Flat underneath and on top.
+  sketch floor_plan on xy(0) { all = rect(200 mm, 200 mm) }
+  sole = cut(floor_plan, depth: 30 mm)
+  crown = cut(above: xy(top_z))
+  // The horn's slot. Its arms stop the feet from turning on it.
+  sketch slot_plan on xy(top_z) {
+    one = slot(from: [0, 0], to: [horn.reach / 2 - horn.tip / 2, 0], width: horn.wide + 2 * play, end_width: horn.tip + 2 * play)
+    outline = one + mirror(one, across: y) + circle(d: 7 mm + 2 * play)
+  }
+  horn_slot = cut(slot_plan, depth: horn.tall)
+  // The screw goes up through here into the servo's shaft.
+  sketch screw_plan on xy(top_z) { outline = circle(d: 2.4 mm) }
+  screw_way = cut(screw_plan, depth: 30 mm)
+  sketch driver_plan on xy(slot_z - web) { outline = circle(d: 6 mm) }
+  driver_way = cut(driver_plan, depth: 30 mm)
+  // Coins in here keep him steady. Tape holds them in.
+  sketch coin_plan on xy(coin_deep) { outline = repeat(circle(d: coin_d), at: [[-16 mm, -23 mm], [16 mm, -23 mm]]) }
+  coins = cut(coin_plan, depth: 30 mm)
+  frame horn_seat = place(origin: [0, 0, top_z], z: [0, 0, -1], x: [1, 0, 0])
+  // The cable drops into this groove, and a small tie through the tail holds it. A tug on the cable then pulls at the desk, not at his head.
+  // why: a stiff cable pulling at the top could tip him.
+  sketch groove_plan on xy(top_z + 1 mm) { outline = slot(from: [0, cable_y], to: [0, cable_y + 15 mm], width: cable_d) }
+  groove = cut(groove_plan, depth: 40 mm)
+  sketch tie_plan on yz { outline = rect(2.4 mm, 4.4 mm, center: [cable_y - cable_d / 2 - 3.2 mm, 7 mm], corner: 0.4 mm) }
+  tie_way = cut(tie_plan, depth: 60 mm, both: true)
+  frame turn = place(origin: [0, 0, top_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seat = place(origin: [0, 0, slot_z - web], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+assembly "Yeti desk buddy" {
+  use feet = part("feet.part")
+  use horn = part("horn.part")
+  use servo = part("servo.part")
+  use chassis = part("chassis.part")
+  use board = part("board.part")
+  use yeti = part("yeti.part")
+  use usb_plug = part("usb_plug.part")
+  use horn_screw = part("screw.part")
+  use ear_screw = part("screw.part")
+  use ear_screw_2 = part("screw.part")
+  // The servo's shaft holds still in the feet, and everything above it turns.
+  joint stand = fixed(world, feet.home, same_way: true)
+  joint horn_in = fixed(feet.horn_seat, horn.bore_end, same_way: true)
+  joint turn = revolute(feet.turn, chassis.turn, same_way: true, limit: -60..60 deg, at: 0 deg)
+  joint servo_in = fixed(chassis.servo_seat, servo.base, same_way: true)
+  joint board_in = fixed(chassis.home, board.home, same_way: true)
+  joint yeti_on = fixed(chassis.home, yeti.home, same_way: true)
+  joint plug_in = fixed(chassis.home, usb_plug.home, same_way: true)
+  joint screw_1 = fixed(feet.screw_seat, horn_screw.seat, same_way: true)
+  joint screw_2 = fixed(servo.ear_screw, ear_screw.seat, same_way: true)
+  joint screw_3 = fixed(servo.ear_screw_2, ear_screw_2.seat, same_way: true)
+  // These screws cut their own thread, so the overlaps are meant.
+  fit thread_1 = threaded(horn_screw, servo, pitch: 0.7 mm)
+  fit thread_2 = threaded(ear_screw, chassis, pitch: 0.7 mm)
+  fit thread_3 = threaded(ear_screw_2, chassis, pitch: 0.7 mm)
+}
