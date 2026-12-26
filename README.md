@@ -25,6 +25,18 @@ The three buttons are behind small holes above his face. Reach them with a pen t
 | Middle | 47 | Next mood, or wake up. Hold: start a lesson |
 | Right | 0 | Look right. Hold: more jumpy |
 
+### He has an inner life
+
+<img src="images/thoughts.webp" width="560" alt="Twelve faces of the yeti looking up at a thought bubble: a snowflake, a fish, a mountain, the moon, a heart, a question mark, a steaming cup, keyboard keys, a cookie, the sun, music notes and, while he sleeps, a sheep.">
+
+About once a minute something comes to mind. It's often what has been going on: a cup after you set one down, keys while you type, a heart after you knock. He dreams while he sleeps.
+
+<img src="images/moments.webp" width="560" alt="Eight moments: a penguin waddles past, a snowstorm, a shooting star, the northern lights, a tiny yeti peeks in, a sneeze, a yawn and dizzy spiral eyes.">
+
+He winks, sneezes, laughs and shivers now and then, and yawns before a nap. Tap him three times quickly and he gets dizzy. Keep going and he sulks, until you knock on the desk.
+
+Some things are rare. They come by chance while he's awake and somebody is around, on average once in this many waking hours: a penguin 3, a snowstorm 5, a shooting star 10, the northern lights 20, his tiny cousin 60. Knock seven times and see who comes.
+
 ### He feels the desk
 
 The board's motion sensor picks up bumps through the desk. He blinks back the number of times you knock, jumps when you tap him, glances around when a cup lands and settles in when you type. Anything strange gets a raised eyebrow. While he turns, and for about half a second after, he ignores every bump, because his own servo shakes him as hard as a knock does. If he misses a knock, wait until he's still and try again.
@@ -118,10 +130,11 @@ pio run -t upload
 | Folder | What's in it |
 |---|---|
 | `src/face.h` | His face, moods, colors and movement |
+| `src/inner.h` | His thoughts, dreams and rare moments |
 | `src/bumps.h` | How he finds, tells apart and learns bumps |
 | `src/sense.h` | Reads the motion sensor |
 | `src/main.cpp` | The screen, buttons, light, servo and lessons |
-| `host/` | Draws every mood on a Mac, and `replay.sh` tests the bump code on a recording |
+| `host/` | Draws every mood on a Mac, `inner.sh` draws and tests his thoughts and rare moments, and `replay.sh` tests the bump code on a recording |
 | `print/` | Print files |
 | `design/` | The 3D model's source, in the Partdown format used by Claude's 3D Builds |
 | `installer/` | The page's source. `python3 installer/build.py --compile` rebuilds `docs/` |
@@ -129,7 +142,7 @@ pio run -t upload
 <details>
 <summary>Commands over USB</summary>
 
-Open a serial monitor at 115200 and type `mood 0` to `mood 5`, `turn -40` to `turn 40`, `center` to hold the servo in the middle, `go` to let him move again, `flip` to reverse the servo, or `panel choose` to pick the screen kind again.
+Open a serial monitor at 115200 and type `mood 0` to `mood 5`, `think cup` or any other picture, `act penguin` or any other moment (the names are in `src/inner.h`), `turn -40` to `turn 40`, `center` to hold the servo in the middle, `go` to let him move again, `flip` to reverse the servo, or `panel choose` to pick the screen kind again.
 
 For bumps: `learn` starts a lesson, `forget` erases it, `jumpy 1` to `jumpy 5` sets how easily he notices, `feel` prints every bump, and `hear knock 3`, `hear cup`, `hear tap`, `hear typing` or `hear odd` shows a reaction.
 

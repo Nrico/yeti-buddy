@@ -14,7 +14,7 @@ static const int PIN_BTN[3] = { 48, 47, 0 };                 // left to right, n
 // Screen kinds, as in Forest Friends: the usual one is recognized by its ID, any other gets test cards on the first start
 // (or whenever button 48 is held while plugging in).
 // Serial console (115200): panel 1 to 4 | panel choose | center | go | flip | turn -40 to 40 | mood 0 to 5
-// | learn | forget | jumpy 1 to 5 | feel (prints every bump) | hear knock 3, hear cup, hear tap, hear typing, hear odd
+// | think cup | act penguin (names in src/inner.h) | learn | forget | jumpy 1 to 5 | feel (prints every bump) | hear knock 3, hear cup, hear tap, hear typing, hear odd
 #include "screen_id.h"
 struct PlainPanel : public lgfx::Panel_ST7789 {              // the ST7789's own voltage and gamma settings leave some of these screens black
   const uint8_t* getInitCommands(uint8_t n) const override {
@@ -104,7 +104,7 @@ static void loadSenses() {
   Serial.printf("motion sensor %s, lessons %s, jumpiness %d of 5\n", canFeel ? "ready" : "not found", model.taught ? "remembered" : "not given yet", jumpy);
 }
 static void setJumpy(int j) { jumpy = constrain(j, 1, 5); finder.scale = JUMPY[jumpy - 1]; Preferences p; p.begin("yeti", false); p.putInt("jumpy", jumpy); p.end(); char t[20]; snprintf(t, 20, "%d of 5", jumpy); say(jumpy > 3 ? "Jumpy" : jumpy < 3 ? "Steady" : "Just right", t, 2000); Serial.printf("jumpiness %d of 5, bumps count from %.0f mg\n", jumpy, finder.threshold()); }
-static void startLesson() { if (!canFeel) { say("No motion", "sensor", 2500); return; } teacher.start(); listener = bumps::Listener(); buddy.company = buddy.listening = false; stepAt = millis(); buddy.setMood(yeti::HAPPY, 2); Serial.println("lesson: knock"); }
+static void startLesson() { if (!canFeel) { say("No motion", "sensor", 2500); return; } teacher.start(); listener = bumps::Listener(); buddy.company = buddy.listening = false; buddy.hush(); stepAt = millis(); buddy.setMood(yeti::HAPPY, 2); Serial.println("lesson: knock"); }
 static void stopLesson(const char* why) { teacher.stop(); say("Lesson over", why, 2500); Serial.printf("lesson over: %s\n", why); }
 static void react(bumps::Heard h) {
   using namespace bumps; if (h.kind == NONE) return;
@@ -159,6 +159,8 @@ static void command(const char* s) {
   else if (!strcmp(s, "hear tap")) react({ bumps::TAP, 1 });
   else if (!strcmp(s, "hear typing")) react({ bumps::TYPE, 1 });
   else if (!strcmp(s, "hear odd")) react({ bumps::ODD, 1 });
+  else if (!strncmp(s, "think ", 6)) { for (int i = 0; i < yeti::ICONS; i++) if (!strcmp(s + 6, yeti::ICON_NAMES[i])) buddy.think(i); }
+  else if (!strncmp(s, "act ", 4)) { for (int i = 1; i < yeti::ACTS; i++) if (!strcmp(s + 4, yeti::ACT_NAMES[i])) buddy.perform(i); }
   else if (!strncmp(s, "mood ", 5)) { int m = atoi(s + 5); if (m >= 0 && m < yeti::MOODS) buddy.setMood((yeti::Mood)m, 8); }
 }
 
@@ -193,12 +195,12 @@ void loop() {
     b.edge = now; b.down = on; if (on) { b.held = false; continue; }
     if (b.held) continue;                                     // short presses act when let go
     if (i == 1) { if (teacher.on()) stopLesson("stopped"); else if (centerOnly) centerOnly = false; else buddy.poke(); }
-    else if (!teacher.on()) { buddy.idle = 0; if (buddy.mood == yeti::SLEEPY) buddy.poke(); buddy.look(i ? 1 : -1, 0); }
+    else if (!teacher.on()) { buddy.hush(); buddy.idle = 0; if (buddy.mood == yeti::SLEEPY) buddy.poke(); buddy.look(i ? 1 : -1, 0); }
   }
   { static char line[40]; static int n = 0;
     while (Serial.available()) { char c = Serial.read(); if (c == '\n' || c == '\r') { line[n] = 0; if (n) command(line); n = 0; } else if (n < 39) line[n++] = c; } }
   if (canFeel) feel(now);
-  if (teacher.on()) { buddy.idle = 0; buddy.turnTo = buddy.turn; buddy.tx = 0; buddy.ty = 0; buddy.nextLook = 2; }   // he holds still and pays attention
+  if (teacher.on()) { buddy.idle = 0; buddy.hush(); buddy.turnTo = buddy.turn; buddy.tx = 0; buddy.ty = 0; buddy.nextLook = 2; }   // he holds still and pays attention
   if (centerOnly) { buddy.tx = buddy.turnTo = buddy.turn = 0; buddy.nextLook = 5; }
   buddy.update(dt); servo(buddy.turn);
   buddy.draw(fbs[cur]);
