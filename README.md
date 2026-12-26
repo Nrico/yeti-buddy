@@ -5,13 +5,17 @@ A white desk yeti you print yourself. His face is a tiny screen, one small servo
 ### [Meet him and install his face](https://nrico.github.io/yeti-buddy/)
 In Chrome or Edge on a computer.
 
-<img src="images/yeti.webp" width="420" alt="The yeti turns to one side and then the other. His eyes lead the way and his belly changes color with his mood.">
+<img src="images/yeti-photo.webp" width="400" alt="The printed yeti on a wooden table, white with small horns and big toes. His face is lit on the screen, his belly glows blue-violet and a white USB cable comes out between his horns."> <img src="images/yeti-real.webp" width="400" alt="The same yeti moving: he turns, looks around and blinks, and his belly changes from green to blue-violet.">
 
-*Made from the real print files and the real face program. **He hasn't been printed yet:** the face runs on a real board, but the body, the servo and the glow have only been checked on a computer. Print the feet first and try the fit. If you build him, please open an issue and say how it went.*
+*This is the first one, printed in white PLA and working: he turns, his belly glows and he feels the desk. Printers and servos vary, so print the feet first and try the fit. If you build him, please open an issue and say how it went.*
 
 ## What he does
 
 He blinks, looks around and turns to follow his own eyes. He has six moods, each with its own belly color: calm, happy, curious, grumpy, surprised and sleepy. After three quiet minutes he nods off.
+
+<img src="images/yeti.webp" width="420" alt="A computer drawing of the yeti turning to one side and then the other. His eyes lead the way and his belly changes color with his mood.">
+
+*Drawn from the print files and the face program.*
 
 The three buttons are behind small holes above his face. Reach them with a pen tip.
 

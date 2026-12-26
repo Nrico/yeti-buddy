@@ -16,3 +16,5 @@ $("lights").onclick = () => { const dark = document.body.classList.toggle("dark"
   let d = "M0 61V30"; for (let i = 0, x = 0; x < 1200; i++) { const w = 26 + i * 7 % 5 * 5, h = 4 + i * 11 % 7 * 3; d += `Q${x + w * .45} ${h - 6} ${x + w * .62} ${h}Q${x + w * .9} ${h + 12} ${x + w} 34`; x += w; }
   $("furpath").setAttribute("d", d + "V61Z");
 }
+{ const v = document.querySelector("#real video");                 // plays by itself only while on screen, and not for people who ask for less motion
+  if (v && !matchMedia("(prefers-reduced-motion:reduce)").matches) new IntersectionObserver(e => e[0].isIntersecting ? v.play().catch(() => {}) : v.pause(), { threshold: .4 }).observe(v); }
