@@ -61,19 +61,33 @@ struct Yeti {
   float t = 0, gx = 0, gy = 0, tx = 0, ty = 0;      // where the eyes look, -1..1 (x: viewer's right)
   float turn = 0, turnTo = 0;                       // body turn in degrees, + is the viewer's right
   float blink = 0, nextBlink = 2, nextLook = 3, moodLeft = 0, idle = 0;
+  Mood after = CALM; float afterFor = 0;            // the mood that follows this one
+  bool company = false, listening = false;          // someone is typing beside him | he is counting knocks
+  int answers = 0; float answerT = 0;               // blinks still to give back
   uint32_t seed = 1;
   float rnd(float a, float b) { seed = seed * 1664525u + 1013904223u; return a + (b - a) * ((seed >> 8) / 16777216.f); }
-  void setMood(Mood m, float secs) { mood = m; moodLeft = secs; }
+  void setMood(Mood m, float secs, Mood then = CALM, float thenSecs = 0) { mood = m; moodLeft = secs; after = then; afterFor = thenSecs; }
   void look(float x, float y) { tx = x; ty = y; turnTo = clampf(x, -1, 1) * 40; nextLook = rnd(4, 8); }
   void poke() { idle = 0; if (mood == SLEEPY) { setMood(SURPRISED, 2); return; } static const Mood next[] = { HAPPY, CURIOUS, SURPRISED, GRUMPY }; static int n = 0; setMood(next[n++ & 3], 6); }
+  // What he does about a bump on the desk. `turnTo = turn` stops his body, so his own servo doesn't drown out the next one.
+  void hearKnock() { idle = 0; listening = true; setMood(CURIOUS, 3); tx = 0; ty = -.8f; turnTo = turn; nextLook = 3; }
+  void answer(int n) { idle = 0; listening = false; answers = n > 9 ? 9 : n; answerT = -.35f; setMood(HAPPY, 2 + answers * .5f); ty = 0; turnTo = turn; nextLook = 3 + answers * .5f; }
+  void feelTap() { idle = 0; setMood(SURPRISED, 1.1f, HAPPY, 4); tx = 0; ty = 0; turnTo = turn; nextLook = 4; }
+  void hearCup() { bool woken = mood == SLEEPY; idle = 0; static float side = 1; side = -side; setMood(woken ? SURPRISED : CURIOUS, 2.5f); look(side * .7f, .5f); nextLook = 2.5f; }
+  void wonder() { idle = 0; setMood(mood == SLEEPY ? SURPRISED : CURIOUS, 2.5f); tx = 0; ty = -.3f; turnTo = turn; nextLook = 2.5f; }
+  void keepCompany(bool on) { if (on && !company && mood != SLEEPY) { setMood(HAPPY, 2); look(0, .4f); } company = on; }
+  bool flash() const { return answers && answerT > 0 && answerT < .2f; }
   void update(float dt) {
     if (dt > .1f) dt = .1f; t += dt; idle += dt;
-    if (moodLeft > 0 && (moodLeft -= dt) <= 0) mood = CALM;
+    if (moodLeft > 0 && (moodLeft -= dt) <= 0) { moodLeft = afterFor; mood = after; after = CALM; afterFor = 0; }
+    if (answers) { float was = answerT; answerT += dt; if (was <= 0 && answerT > 0) { blink = 1; nextBlink = 3; } if (answerT > .5f) { answerT = -.0001f; answers--; } }
+    if (company && mood == CALM) idle = fminf(idle, 60);           // no dozing off while someone is at work
     if (mood == CALM && idle > 180) setMood(SLEEPY, 0);          // nods off after three quiet minutes
     if (mood == SLEEPY) { tx = 0; ty = .3f; turnTo = 0; }
     else if ((nextLook -= dt) <= 0) {
       float r = rnd(0, 1);
-      if (r < .35f) look(0, 0); else look(rnd(-1, 1), rnd(-.5f, .5f));
+      if (company) { look(rnd(-.35f, .35f), rnd(.1f, .5f)); turnTo = 0; nextLook = rnd(5, 9); }   // settled in: only his eyes wander
+      else if (r < .35f) look(0, 0); else look(rnd(-1, 1), rnd(-.5f, .5f));
       if (r > .8f && mood == CALM) setMood(r > .9f ? HAPPY : CURIOUS, 4);
     }
     // The eyes jump first, then the body follows, and the eyes come back to the middle as it catches up.
@@ -86,7 +100,7 @@ struct Yeti {
     const Pose& q = POSES[mood]; float e = 1 - expf(-dt * 7); float *a = &p.open; const float* b = &q.open;
     for (unsigned i = 0; i < sizeof(Pose) / sizeof(float); i++) a[i] += (b[i] - a[i]) * e;
   }
-  RGB belly() const { float s = mood == SLEEPY ? .35f + .25f * sinf(t * 1.3f) : .75f + .25f * sinf(t * 2.2f); return { p.belly.r * s, p.belly.g * s, p.belly.b * s }; }
+  RGB belly() const { if (answers) { return flash() ? RGB{ 255, 170, 90 } : RGB{ 0, 0, 0 }; } float s = mood == SLEEPY ? .35f + .25f * sinf(t * 1.3f) : .75f + .25f * sinf(t * 2.2f); return { p.belly.r * s, p.belly.g * s, p.belly.b * s }; }
   void draw(uint16_t* out) {
     fb = out; float breathe = sinf(t * 1.6f) * 1.2f;
     static uint16_t back[16384]; static bool ready = false;       // fur and skin never change, so they are drawn once and copied

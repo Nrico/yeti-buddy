@@ -17,9 +17,17 @@ The three buttons are behind small holes above his face. Reach them with a pen t
 
 | Button, from the front | Marked on the board | What it does |
 |---|---|---|
-| Left | 48 | Look left |
-| Middle | 47 | Next mood, or wake up |
-| Right | 0 | Look right |
+| Left | 48 | Look left. Hold: less jumpy |
+| Middle | 47 | Next mood, or wake up. Hold: start a lesson |
+| Right | 0 | Look right. Hold: more jumpy |
+
+### He feels the desk
+
+The board's motion sensor picks up bumps through the desk. He blinks back the number of times you knock, jumps when you tap him, glances around when a cup lands and settles in when you type. Anything strange gets a raised eyebrow.
+
+Every desk is different, so give him a lesson. Hold the middle button until he says **Teach me**, then follow his screen: five knocks, five cups, five taps on him and a little typing. He remembers it when unplugged. Give him a new lesson if you move him to another desk or put him in his body. A short press on the middle button stops the lesson.
+
+He keeps only a few numbers for each kind of bump. Nothing leaves the board, and he can't tell which keys you press.
 
 ## What you need
 
@@ -106,8 +114,10 @@ pio run -t upload
 | Folder | What's in it |
 |---|---|
 | `src/face.h` | His face, moods, colors and movement |
-| `src/main.cpp` | The screen, buttons, light and servo |
-| `host/` | Draws every mood on a Mac, without a board |
+| `src/bumps.h` | How he finds, tells apart and learns bumps |
+| `src/sense.h` | Reads the motion sensor |
+| `src/main.cpp` | The screen, buttons, light, servo and lessons |
+| `host/` | Draws every mood on a Mac, and `replay.sh` tests the bump code on a recording |
 | `print/` | Print files |
 | `design/` | The 3D model's source, in the Partdown format used by Claude's 3D Builds |
 | `installer/` | The page's source. `python3 installer/build.py --compile` rebuilds `docs/` |
@@ -116,6 +126,8 @@ pio run -t upload
 <summary>Commands over USB</summary>
 
 Open a serial monitor at 115200 and type `mood 0` to `mood 5`, `turn -40` to `turn 40`, `center` to hold the servo in the middle, `go` to let him move again, `flip` to reverse the servo, or `panel choose` to pick the screen kind again.
+
+For bumps: `learn` starts a lesson, `forget` erases it, `jumpy 1` to `jumpy 5` sets how easily he notices, `feel` prints every bump, and `hear knock 3`, `hear cup`, `hear tap`, `hear typing` or `hear odd` shows a reaction.
 
 </details>
 
