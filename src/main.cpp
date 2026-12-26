@@ -85,12 +85,12 @@ struct Btn { bool down = false, held = false; uint32_t edge = 0; };
 static Btn btns[3];
 static yeti::Yeti buddy;
 static bool centerOnly = false, flipServo = false;
-static float shown = 999; static uint32_t movedMs = 0;
+static float shown = 999; static uint32_t movedMs = 0, restedMs = 0;
 
 static void servo(float deg) {                                // 0 is straight ahead, + is the viewer's right
   deg = constrain(deg, -45.0f, 45.0f);
   if (fabsf(deg - shown) > .4f) { shown = deg; movedMs = millis(); ledcWrite(0, (uint32_t)((1450 + (flipServo ? -deg : deg) * 10.5f) * 16384 / 20000)); }
-  else if (!centerOnly && movedMs && millis() - movedMs > 700) { ledcWrite(0, 0); movedMs = 0; shown = deg; }   // resting: no pulses, no buzz
+  else if (!centerOnly && movedMs && millis() - movedMs > 450) { ledcWrite(0, 0); movedMs = 0; restedMs = millis(); shown = deg; }   // resting: no pulses, no buzz
 }
 // ---------------- what he feels through the desk ----------------
 static bumps::Finder finder; static bumps::Listener listener; static bumps::Teacher teacher; static bumps::Model model = bumps::FIRST;
@@ -115,7 +115,8 @@ static void react(bumps::Heard h) {
 static bool pausing(uint32_t now) { return teacher.have == 0 && now - stepAt < 2000; }   // between subjects, so a sixth knock is not taken for a cup
 static void feel(uint32_t now) {
   static bumps::Bump held; static bool holding = false; static uint32_t heldAt = 0;
-  finder.moving = movedMs != 0 && !centerOnly; float v[3]; bumps::Bump b;
+  // His own servo shakes him, so nothing he feels counts while it runs, nor for a moment after it lets go.
+  finder.deaf = !centerOnly && (movedMs != 0 || now - restedMs < 200); float v[3]; bumps::Bump b;
   // A bump waits a moment before it counts, because pressing a button shakes him before the button itself is noticed.
   auto settle = [&]() { holding = false; if (heldAt - pressedAt < 900 || pressedAt - heldAt < 900) return;
     if (teacher.on()) { if (pausing(now)) return; int k = teacher.step, n = teacher.have; bool next = teacher.add(held); if (next || teacher.have != n) { stepAt = now; buddy.blink = 1; Serial.printf("lesson: %s %d\n", bumps::NAMES[k], next ? bumps::Teacher::need(k) : teacher.have); }
@@ -151,7 +152,7 @@ static void command(const char* s) {
   else if (!strncmp(s, "turn ", 5)) { buddy.look(constrain(atoi(s + 5), -40, 40) / 40.0f, 0); }
   else if (!strcmp(s, "learn")) startLesson();
   else if (!strcmp(s, "forget")) { model = bumps::FIRST; Preferences p; p.begin("yeti", false); p.remove("bumps1"); p.end(); Serial.println("lessons forgotten"); }
-  else if (!strcmp(s, "feel")) { tellAll = !tellAll; Serial.printf("bumps count from %.0f mg, background %.1f mg\n", finder.threshold(), finder.noise); }
+  else if (!strcmp(s, "feel")) { tellAll = !tellAll; Serial.printf("bumps count from %.0f mg, background %.1f mg, %u ignored while turning\n", finder.threshold(), finder.noise, (unsigned)finder.ignored); }
   else if (!strncmp(s, "jumpy ", 6)) setJumpy(atoi(s + 6));
   else if (!strncmp(s, "hear knock", 10)) react({ bumps::KNOCK, constrain(atoi(s + 10), 1, 9) });
   else if (!strcmp(s, "hear cup")) react({ bumps::CUP, 1 });

@@ -23,7 +23,7 @@ The three buttons are behind small holes above his face. Reach them with a pen t
 
 ### He feels the desk
 
-The board's motion sensor picks up bumps through the desk. He blinks back the number of times you knock, jumps when you tap him, glances around when a cup lands and settles in when you type. Anything strange gets a raised eyebrow.
+The board's motion sensor picks up bumps through the desk. He blinks back the number of times you knock, jumps when you tap him, glances around when a cup lands and settles in when you type. Anything strange gets a raised eyebrow. While he turns, and for about half a second after, he ignores every bump, because his own servo shakes him as hard as a knock does. If he misses a knock, wait until he's still and try again.
 
 Every desk is different, so give him a lesson. Hold the middle button until he says **Teach me**, then follow his screen: five knocks, five cups, five taps on him and a little typing. He remembers it when unplugged. Give him a new lesson if you move him to another desk or put him in his body. A short press on the middle button stops the lesson.
 

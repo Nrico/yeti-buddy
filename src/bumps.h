@@ -48,8 +48,8 @@ class Finder {
     o.f[8] = logf((float)wide); o.f[9] = logf(1.f + (pk - s));
   }
 public:
-  float noise = 4.5f, scale = 1; bool moving = false;         // usual background in mg | sensitivity | his own servo is running
-  float threshold() const { return fminf(200, fmaxf(20, noise * 7)) * scale * (moving ? 3 : 1); }
+  float noise = 4.5f, scale = 1; bool deaf = false; uint32_t ignored = 0;   // usual background in mg | sensitivity | his own servo is shaking him, so nothing counts | how often it would have
+  float threshold() const { return fminf(200, fmaxf(20, noise * 7)) * scale; }
   uint32_t count() const { return n; }
   bool push(float x, float y, float z, Bump& out) {           // readings in thousandths of g
     const float v[3] = { x, y, z }; uint32_t w = n & (N - 1);
@@ -58,10 +58,10 @@ public:
     uint32_t c = n - 1 - HALF; float q = 0;                   // the reading HALF steps back, less the average around it: gravity drops out
     for (int a = 0; a < 3; a++) { float h = raw[c & (N - 1)][a] - (float)(sum[a] / (2 * HALF + 1)); hp[c & (N - 1)][a] = h; q += h * h; }
     q = sqrtf(q); mag[c & (N - 1)] = q;
-    noise += (fminf(q, noise * 3) - noise) * (n < RATE * 4 ? .001f : .00005f); noise = fminf(40, fmaxf(1, noise));
+    if (!deaf) noise += (fminf(q, noise * 3) - noise) * (n < RATE * 4 ? .001f : .00005f); noise = fminf(40, fmaxf(1, noise));
     if (n < 700) return false;
     uint32_t i = c - 10;                                      // ten later readings are known, enough to see it jump
-    if (at(i) > threshold() && i - last > (uint32_t)(.15f * RATE) && top(i, i + 10) > 2.5f * top(i - 60, i - 6) && waiting < 8) { last = i; wait[waiting++] = i; }
+    if (at(i) > threshold() && i - last > (uint32_t)(.15f * RATE) && top(i, i + 10) > 2.5f * top(i - 60, i - 6) && waiting < 8) { last = i; if (deaf) ignored++; else wait[waiting++] = i; }
     if (waiting && c >= wait[0] + AFTER) { describe(wait[0], out); for (int k = 1; k < waiting; k++) wait[k - 1] = wait[k]; waiting--; return true; }
     return false;
   }

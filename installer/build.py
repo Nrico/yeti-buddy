@@ -9,7 +9,8 @@ import tryit
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parent; DOCS = ROOT / "docs"
 BOOT_APP0 = pathlib.Path.home() / ".platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin"
 # Builds that were released before this one: [size, md5]. The page offers to update boards that have them.
-OLDER = [[383280, "2cd89e1beca12a60093e770022a1c970"]]   # first release, before he could feel the desk
+OLDER = [[383280, "2cd89e1beca12a60093e770022a1c970"],   # first release, before he could feel the desk
+         [408080, "9a8117afd52606e795ae32110e135817"]]   # his own servo could wake him
 
 if "--compile" in sys.argv: subprocess.run(["pio", "run"], cwd=ROOT, check=True)
 b = ROOT / ".pio/build" / tryit.ENV; app = (b / "firmware.bin").read_bytes(); built = (b / "firmware.bin").stat().st_mtime
