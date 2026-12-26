@@ -30,7 +30,7 @@ data = {"parts": [[a, len(d)] for a, d in parts], "blob": hashlib.sha256(blob).h
 for d in ("clips", "pics"):
     if (HERE / d).is_dir(): shutil.copytree(HERE / d, DOCS / d, ignore=shutil.ignore_patterns(".*"))
 shutil.copy(ROOT / "images/servo-wiring.svg", DOCS / "pics"); (DOCS / "print").mkdir()
-for f in ("yeti-buddy.3mf", "feet.stl", "chassis.stl", "yeti.stl"): shutil.copy(ROOT / "print" / f, DOCS / "print")
+for f in ("yeti-buddy.3mf", "feet.stl", "chassis.stl", "yeti.stl", "yeti-buddy-build-guide.pdf"): shutil.copy(ROOT / "print" / f, DOCS / "print")
 src = lambda n: (HERE / "src" / n).read_text()
 html = src("page.html").replace("Wi-Fi", "Wi\u2011Fi")   # never split over two lines
 for tag, text in {"/*CSS*/": src("board.css") + src("page.css"), "/*ESPTOOL*/": (HERE / "vendor/esptool-s3.js").read_text(), "/*DATA*/": "const DATA=" + json.dumps(data) + ";",

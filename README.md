@@ -5,6 +5,8 @@ A white desk yeti you print yourself. His face is a tiny screen, one small servo
 ### [Meet him and install his face](https://nrico.github.io/yeti-buddy/)
 In Chrome or Edge on a computer.
 
+**Building him?** [Print the build guide](print/yeti-buddy-build-guide.pdf) (PDF, 11 pages, 6 MB). It has a drawing for every step.
+
 <img src="images/yeti-photo.webp" width="400" alt="The printed yeti on a wooden table, white with small horns and big toes. His face is lit on the screen, his belly glows blue-violet and a white USB cable comes out between his horns."> <img src="images/yeti-real.webp" width="400" alt="The same yeti moving: he turns, looks around and blinks, and his belly changes from green to blue-violet.">
 
 *This is the first one, printed in white PLA and working: he turns, his belly glows and he feels the desk. Printers and servos vary, so print the feet first and try the fit. If you build him, please open an issue and say how it went.*
@@ -97,6 +99,8 @@ If the board isn't in the list, try another cable. Then unplug it, hold the butt
 **Leave pin 14 empty.** It sits between G and 13. Don't use the 3V pin for the servo. From the front, with the USB socket at the top, the same pins are on the left edge. The pin order follows the [maker's drawing](https://www.wemos.cc/en/latest/s3/s3_mini_pro.html) for board version 1.0.0, so check it against the names printed on yours.
 
 ## Put him together
+
+The [printable build guide](print/yeti-buddy-build-guide.pdf) shows these same steps with a drawing for each.
 
 ![The board standing on the frame with the servo behind it, the same from the back, and the finished yeti cut in half](images/inside.webp)
 
